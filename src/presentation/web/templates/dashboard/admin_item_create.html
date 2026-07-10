@@ -1,0 +1,32 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Cadastrar Item - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Cadastrar item</h1>
+    <p>Adicione um novo item descartável, pontuação e impacto ambiental por descarte.</p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="card-form max-form-width">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }}{{ form.name() }}</label>
+    <label>{{ form.points.label }}{{ form.points() }}</label>
+    <label>{{ form.environmental_impact.label }}{{ form.environmental_impact(step='0.01', min='0.01', required=true) }}</label>
+    <label>
+      {{ form.image.label }}
+      {{ form.image(accept='.jpg,.jpeg,.png,.webp', id='item-image-input', data_preview_target='item-image-live-preview') }}
+    </label>
+    <div id="item-image-live-preview" class="item-image-preview-wrap" hidden>
+      <span class="helper-text">Pré-visualização da imagem selecionada:</span>
+      <img class="item-image-preview" src="" alt="Pré-visualização da nova imagem do item" />
+    </div>
+    <label class="checkline">{{ form.is_active() }} {{ form.is_active.label.text }}</label>
+    <div class="actions-row">
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Cadastrar item</button>
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.items') }}"><i class="fa-solid fa-arrow-left"></i> Voltar para lista</a>
+    </div>
+  </form>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/item-image-preview.js') }}"></script>
+{% endblock %}

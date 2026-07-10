@@ -1,0 +1,156 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Painel do Usuário - Ecotech{% endblock %}
+{% block head_extra %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Olá, {{ current_user.name }}</h1>
+    <p>Acompanhe seus resultados de descarte sustentável.</p>
+  </header>
+
+  <section class="cards-grid">
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontuação total</h3>
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <strong>{{ total_points }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontos disponíveis</h3>
+        <i class="fa-solid fa-coins"></i>
+      </div>
+      <strong>{{ available_points }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Descartes registrados</h3>
+        <i class="fa-solid fa-recycle"></i>
+      </div>
+      <strong>{{ total_disposals }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Itens descartados</h3>
+        <i class="fa-solid fa-seedling"></i>
+      </div>
+      <strong>{{ impact_total_quantity }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>CO2 evitado (estimado)</h3>
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <strong>{{ impact_co2_avoided_kg }} kg</strong>
+    </article>
+  </section>
+
+  <section class="directory-page full-width">
+    <section class="directory-panel impact-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Impacto ambiental positivo</h3>
+          <span>Distribuição dos seus descartes por item e CO2 evitado com base no impacto cadastrado</span>
+        </div>
+        <span class="users-panel__count">{{ impact_unique_items }} tipos de item</span>
+      </div>
+
+      {% if impact_chart.labels %}
+        <div class="impact-chart-wrap">
+          <canvas id="impact-chart" aria-label="Gráfico de impacto ambiental por item"></canvas>
+        </div>
+      {% else %}
+        <p class="helper-text">Você ainda não possui descartes suficientes para gerar o gráfico.</p>
+      {% endif %}
+    </section>
+  </section>
+
+  <section class="card-list full-width">
+    <div class="card-list-head">
+      <h3>Troque seus pontos</h3>
+      <a class="btn-primary inline-btn" href="{{ url_for('user.rewards') }}"><i class="fa-solid fa-gift"></i> Ver recompensas</a>
+    </div>
+    <p class="helper-text">Use seus pontos para resgatar produtos ou cupons de desconto das empresas parceiras.</p>
+  </section>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  {% if impact_chart.labels %}
+    <script>
+      (function () {
+        const canvas = document.getElementById("impact-chart");
+        if (!canvas || typeof Chart === "undefined") {
+          return;
+        }
+
+        const labels = {{ impact_chart.labels|tojson }};
+        const quantities = {{ impact_chart.quantities|tojson }};
+        const impactKg = {{ impact_chart.impact_kg|tojson }};
+
+        new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Quantidade descartada",
+                data: quantities,
+                backgroundColor: "rgba(47, 107, 63, 0.65)",
+                borderColor: "rgba(31, 77, 47, 0.95)",
+                borderWidth: 1,
+                borderRadius: 8,
+                yAxisID: "y",
+              },
+              {
+                label: "CO2 evitado (kg)",
+                data: impactKg,
+                type: "line",
+                yAxisID: "y1",
+                borderColor: "rgba(31, 77, 47, 1)",
+                backgroundColor: "rgba(31, 77, 47, 0.2)",
+                tension: 0.3,
+                pointRadius: 4,
+                pointHoverRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+              mode: "index",
+              intersect: false,
+            },
+            plugins: {
+              legend: {
+                position: "top",
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: "Quantidade",
+                },
+              },
+              y1: {
+                beginAtZero: true,
+                position: "right",
+                grid: {
+                  drawOnChartArea: false,
+                },
+                title: {
+                  display: true,
+                  text: "CO2 evitado (kg)",
+                },
+              },
+            },
+          },
+        });
+      })();
+    </script>
+  {% endif %}
+{% endblock %}

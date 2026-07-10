@@ -1,0 +1,17 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Meus Dados - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Meus dados</h1>
+    <p>Atualize suas informações de perfil.</p>
+  </header>
+
+  <form method="post" class="card-form">
+    {{ form.hidden_tag() }}
+    <label>
+      {{ form.name.label }}
+      {{ form.name() }}
+    </label>
+    <button class="btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar dados</button>
+  </form>
+{% endblock %}

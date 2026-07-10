@@ -1,0 +1,114 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Painel da Empresa - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split directory-hero">
+    <div>
+      <h1>Painel da empresa</h1>
+      <p>
+        {% if company %}
+          Gerencie as solicitações de resgate da empresa {{ company.name }}.
+        {% else %}
+          Gerencie as solicitações de resgate da sua empresa.
+        {% endif %}
+      </p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ stats.requested }}</strong>
+        <span>pendentes</span>
+      </div>
+      <div class="header-chip">
+        <strong>{{ stats.delivered }}</strong>
+        <span>entregues</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="directory-page">
+    <form method="get" class="directory-toolbar">
+      <input
+        type="search"
+        name="q"
+        value="{{ q }}"
+        placeholder="Buscar por usuário, e-mail ou recompensa"
+      />
+      <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+      {% if q %}
+        <a class="btn-secondary inline-btn" href="{{ url_for('company.dashboard') }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+      {% endif %}
+    </form>
+
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Solicitações pendentes</h3>
+          <span>Aparecem somente após o usuário solicitar o resgate</span>
+        </div>
+        <span class="users-panel__count">{{ requested_redemptions|length }} registros</span>
+      </div>
+
+      <ul class="directory-list">
+        {% for redemption in requested_redemptions %}
+          <li class="directory-card">
+            <div class="directory-card__main">
+              <div class="directory-card__title-row">
+                <strong>{{ redemption.reward.name }}</strong>
+                <span class="status-pill status-pill--inactive">Solicitado</span>
+              </div>
+              <div class="directory-card__meta">
+                <span><i class="fa-solid fa-user"></i> {{ redemption.user.name }}</span>
+                <span><i class="fa-solid fa-envelope"></i> {{ redemption.user.email }}</span>
+                <span><i class="fa-solid fa-coins"></i> {{ redemption.points_spent }} pontos</span>
+                <span><i class="fa-solid fa-calendar"></i> {{ redemption.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                {% if redemption.redemption_code %}
+                  <span><i class="fa-solid fa-ticket"></i> Código: {{ redemption.redemption_code }}</span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="directory-card__actions">
+              <form method="post" action="{{ url_for('company.deliver_redemption', redemption_id=redemption.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button class="btn-primary" type="submit"><i class="fa-solid fa-check"></i> Marcar como entregue</button>
+              </form>
+            </div>
+          </li>
+        {% else %}
+          <li class="empty-state-row">Nenhuma solicitação pendente no momento.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </section>
+
+  <section class="directory-page full-width">
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Bônus já entregues</h3>
+          <span>Histórico de confirmações realizadas pela empresa</span>
+        </div>
+        <span class="users-panel__count">{{ delivered_redemptions|length }} registros</span>
+      </div>
+
+      <ul class="directory-list">
+        {% for redemption in delivered_redemptions %}
+          <li class="directory-card">
+            <div class="directory-card__main">
+              <div class="directory-card__title-row">
+                <strong>{{ redemption.reward.name }}</strong>
+                <span class="status-pill status-pill--active">Entregue</span>
+              </div>
+              <div class="directory-card__meta">
+                <span><i class="fa-solid fa-user"></i> {{ redemption.user.name }}</span>
+                <span><i class="fa-solid fa-envelope"></i> {{ redemption.user.email }}</span>
+                <span><i class="fa-solid fa-coins"></i> {{ redemption.points_spent }} pontos</span>
+                <span><i class="fa-solid fa-calendar-check"></i> {{ redemption.updated_at.strftime('%d/%m/%Y %H:%M') }}</span>
+              </div>
+            </div>
+          </li>
+        {% else %}
+          <li class="empty-state-row">Nenhuma entrega registrada ainda.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </section>
+{% endblock %}

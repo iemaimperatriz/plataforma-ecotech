@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Ecotech{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/ecotech-icon.svg') }}" />
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/ecotech-icon.svg') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-benefits">
+        <div class="auth-brand">
+          <span class="brand-pill">
+            <img
+              class="brand-logo-light"
+              src="{{ url_for('static', filename='img/ecotech-logo-light.svg') }}"
+              alt="Ecotech"
+            />
+          </span>
+        </div>
+        <h1>Descarte eletrônico com recompensa e impacto real.</h1>
+        <p class="lead">Transforme cada descarte correto em pontos, benefícios e sustentabilidade para a sua cidade.</p>
+
+        <div class="auth-kpis">
+          <article>
+            <strong>100%</strong>
+            <span>Responsivo</span>
+          </article>
+          <article>
+            <strong>24/7</strong>
+            <span>Acesso online</span>
+          </article>
+          <article>
+            <strong>+Pontos</strong>
+            <span>Por descarte</span>
+          </article>
+        </div>
+
+        <ul class="auth-benefit-list">
+          <li><i class="fa-solid fa-circle-check"></i> Ganhe pontos por cada descarte registrado</li>
+          <li><i class="fa-solid fa-map-location-dot"></i> Encontre pontos de coleta próximos no mapa</li>
+          <li><i class="fa-solid fa-chart-line"></i> Acompanhe seu impacto ambiental no dashboard</li>
+        </ul>
+      </section>
+      <section class="auth-form-panel">
+        <div class="auth-form-shell">
+          {% include 'shared/_flashes.html' %}
+          {% block auth_content %}{% endblock %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

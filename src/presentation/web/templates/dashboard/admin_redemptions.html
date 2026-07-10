@@ -1,0 +1,79 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Entregas de Bônus - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split directory-hero">
+    <div>
+      <h1>Entregas de bônus</h1>
+      <p>Acompanhe solicitações e entregas confirmadas pelas empresas parceiras.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ pagination.total if pagination else redemptions|length }}</strong>
+        <span>registros exibidos</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="directory-page">
+    <form method="get" class="directory-toolbar">
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar por usuário, empresa ou bônus" />
+      <select name="status">
+        <option value="all" {% if status == 'all' %}selected{% endif %}>Todos os status</option>
+        <option value="requested" {% if status == 'requested' %}selected{% endif %}>Solicitado</option>
+        <option value="delivered" {% if status == 'delivered' %}selected{% endif %}>Entregue</option>
+      </select>
+      <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Filtrar</button>
+      {% if q or status != 'all' %}
+        <a class="btn-secondary inline-btn" href="{{ url_for('admin.redemptions') }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+      {% endif %}
+    </form>
+
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Histórico de bônus</h3>
+          <span>Visão administrativa das entregas pelas empresas</span>
+        </div>
+      </div>
+
+      <ul class="directory-list">
+        {% for redemption in redemptions %}
+          <li class="directory-card">
+            <div class="directory-card__main">
+              <div class="directory-card__title-row">
+                <strong>{{ redemption.reward.name }}</strong>
+                <span class="status-pill {{ 'status-pill--active' if redemption.status in ['delivered', 'completed'] else 'status-pill--inactive' }}">
+                  {{ 'Entregue' if redemption.status in ['delivered', 'completed'] else 'Solicitado' }}
+                </span>
+              </div>
+              <div class="directory-card__meta">
+                <span><i class="fa-solid fa-user"></i> {{ redemption.user.name }} ({{ redemption.user.email }})</span>
+                <span><i class="fa-solid fa-building"></i> {{ redemption.reward.company.name }}</span>
+                <span><i class="fa-solid fa-coins"></i> {{ redemption.points_spent }} pontos</span>
+                <span><i class="fa-solid fa-calendar"></i> Solicitação: {{ redemption.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                <span><i class="fa-solid fa-calendar-check"></i> Atualização: {{ redemption.updated_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                {% if redemption.redemption_code %}
+                  <span><i class="fa-solid fa-ticket"></i> Código: {{ redemption.redemption_code }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </li>
+        {% else %}
+          <li class="empty-state-row">Nenhum bônus encontrado para os filtros selecionados.</li>
+        {% endfor %}
+      </ul>
+
+      {% if pagination and pagination.pages > 1 %}
+        <div class="pagination-row">
+          {% if pagination.has_prev %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.redemptions', page=pagination.prev_num, q=q, status=status) }}"><i class="fa-solid fa-chevron-left"></i> Anterior</a>
+          {% endif %}
+          <span>Página {{ pagination.page }} de {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.redemptions', page=pagination.next_num, q=q, status=status) }}">Próxima <i class="fa-solid fa-chevron-right"></i></a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

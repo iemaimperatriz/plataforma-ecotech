@@ -1,0 +1,17 @@
+<svg width="304" height="56" viewBox="0 0 304 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ecotech">
+  <defs>
+    <linearGradient id="ecoGrad" x1="4" y1="4" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5CB86C"/>
+      <stop offset="1" stop-color="#1F4D2F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="52" rx="14" fill="#E8F3E8"/>
+  <path d="M28 12C20 12 14 18.2 14 26.5C14 34.8 20.2 40.7 27.8 41.8C35.4 40.7 41.5 34.6 41.5 26.9C41.5 19.3 35.6 13 28 12Z" fill="url(#ecoGrad)"/>
+  <path d="M27.8 20.2C25.5 23.8 23.6 27.8 22.2 31.9" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M28 19.9C30.7 22.8 33 25.9 34.8 29.5" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M20.6 33.8C24.2 31.8 28 30.5 31.9 29.8" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M30.2 35.2V42.6" stroke="#2A6A3E" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M24.2 42.8H36.4" stroke="#2A6A3E" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="66" y="31" font-family="Sora, Manrope, Arial, sans-serif" font-size="27" font-weight="700" fill="#153D27">Ecotech</text>
+  <text x="68" y="46" font-family="Manrope, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5B7868" letter-spacing="0.8">DESCARTE ELETRONICO INTELIGENTE</text>
+</svg>

@@ -1,0 +1,42 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Editar Ponto de Descarte - Ecotech{% endblock %}
+{% block head_extra %}
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Editar ponto de descarte</h1>
+    <p>Ajuste nome, endereço e coordenadas no mapa.</p>
+  </header>
+
+  <form method="post" class="card-form max-form-width">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }}{{ form.name() }}</label>
+    <label>{{ form.address.label }}{{ form.address(id='point-address') }}</label>
+    <div class="actions-row geocode-actions">
+      <button class="btn-secondary" type="button" id="search-address-on-map"><i class="fa-solid fa-map-location-dot"></i> Buscar no mapa</button>
+      <span id="address-geocode-feedback" class="helper-text"></span>
+    </div>
+    <label>{{ form.latitude.label }}{{ form.latitude(id='point-latitude') }}</label>
+    <label>{{ form.longitude.label }}{{ form.longitude(id='point-longitude') }}</label>
+    <label class="checkline">{{ form.is_active() }} {{ form.is_active.label.text }}</label>
+    <div id="admin-point-map" class="map map-small"></div>
+    <div class="actions-row">
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.collection_points') }}"><i class="fa-solid fa-ban"></i> Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
+{% block scripts %}
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="{{ url_for('static', filename='js/admin-point-map.js') }}"></script>
+{% endblock %}

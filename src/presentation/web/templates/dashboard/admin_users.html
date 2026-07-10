@@ -1,0 +1,100 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Gestão de Usuários - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split admin-users-hero">
+    <div>
+      <h1>Gestão de usuários</h1>
+      <p>Cadastre, edite, exclua, ative ou desative contas cadastradas.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ pagination.total if pagination else users|length }}</strong>
+        <span>usuários exibidos</span>
+      </div>
+      <a class="btn-primary inline-btn" href="{{ url_for('admin.create_user') }}"><i class="fa-solid fa-user-plus"></i> Cadastrar usuário</a>
+    </div>
+  </header>
+
+  <section class="admin-users-page">
+    <form method="get" class="users-toolbar">
+      <input
+        type="search"
+        name="q"
+        value="{{ q }}"
+        placeholder="Buscar usuário por nome ou e-mail"
+      />
+      <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+      {% if q %}
+        <a class="btn-secondary inline-btn" href="{{ url_for('admin.users') }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+      {% endif %}
+    </form>
+
+    <section class="users-panel">
+      <div class="users-panel__head">
+        <div>
+          <h3>Usuários cadastrados</h3>
+          <span>Gerencie contas, perfis e status de acesso</span>
+        </div>
+        <span class="users-panel__count">{{ pagination.total if pagination else users|length }} registros</span>
+      </div>
+
+      <ul class="users-list">
+        {% for user in users %}
+          <li class="admin-user-card">
+            <div class="admin-user-card__header">
+              <div class="admin-user-card__identity">
+                <strong>{{ user.name }}</strong>
+                <span class="admin-user-card__role">{{ user.role|capitalize }}</span>
+              </div>
+              <span class="status-pill {{ 'status-pill--active' if user.is_active_account else 'status-pill--inactive' }}">
+                {{ 'Ativo' if user.is_active_account else 'Inativo' }}
+              </span>
+            </div>
+
+            <div class="admin-user-card__details">
+              <div class="admin-user-card__detail">
+                <span class="admin-user-card__label">E-mail</span>
+                <span class="admin-user-card__value">{{ user.email }}</span>
+              </div>
+              <div class="admin-user-card__detail">
+                <span class="admin-user-card__label">Perfil</span>
+                <span class="admin-user-card__value"><i class="fa-solid fa-user-tag"></i> {{ user.role|capitalize }}</span>
+              </div>
+            </div>
+
+            <div class="admin-user-card__actions">
+              {% if user.role == 'user' %}
+                <a class="btn-primary inline-btn" href="{{ url_for('admin.user_details', user_id=user.id) }}"><i class="fa-solid fa-circle-info"></i> Ver detalhes</a>
+              {% endif %}
+              <a class="btn-secondary inline-btn" href="{{ url_for('admin.edit_user', user_id=user.id) }}"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
+              {% if user.id != current_user.id %}
+                <form method="post" action="{{ url_for('admin.toggle_user', user_id=user.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button class="btn-secondary" type="submit"><i class="fa-solid fa-power-off"></i> {{ 'Desativar' if user.is_active_account else 'Ativar' }}</button>
+                </form>
+                <form method="post" action="{{ url_for('admin.delete_user', user_id=user.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button class="btn-danger" type="submit"><i class="fa-solid fa-trash"></i> Excluir</button>
+                </form>
+              {% endif %}
+            </div>
+          </li>
+        {% else %}
+          <li class="empty-state-row">Nenhum usuário encontrado.</li>
+        {% endfor %}
+      </ul>
+
+      {% if pagination and pagination.pages > 1 %}
+        <div class="pagination-row">
+          {% if pagination.has_prev %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.users', page=pagination.prev_num, q=q) }}"><i class="fa-solid fa-chevron-left"></i> Anterior</a>
+          {% endif %}
+          <span>Página {{ pagination.page }} de {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.users', page=pagination.next_num, q=q) }}">Próxima <i class="fa-solid fa-chevron-right"></i></a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

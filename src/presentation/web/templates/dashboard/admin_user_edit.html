@@ -1,0 +1,22 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Editar Usuário - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Editar usuário</h1>
+    <p>Atualize os dados do usuário selecionado.</p>
+  </header>
+
+  <form method="post" class="card-form max-form-width">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }}{{ form.name() }}</label>
+    <label>{{ form.email.label }}{{ form.email() }}</label>
+    <label>{{ form.role.label }}{{ form.role() }}</label>
+    <label>{{ form.company_id.label }}{{ form.company_id() }}</label>
+    <label>{{ form.password.label }}{{ form.password() }}</label>
+    <label class="checkline">{{ form.is_active_account() }} {{ form.is_active_account.label.text }}</label>
+    <div class="actions-row">
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.users') }}"><i class="fa-solid fa-ban"></i> Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

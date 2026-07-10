@@ -1,0 +1,25 @@
+{% extends 'auth/base_auth.html' %}
+{% block title %}Login - Ecotech{% endblock %}
+{% block auth_content %}
+  <h2 class="auth-form-title">Bem-vindo de volta</h2>
+  <p class="auth-form-subtitle">Acesse sua conta para registrar descartes e acompanhar seus resultados.</p>
+  <form method="post" class="form-stack">
+    {{ form.hidden_tag() }}
+    <label class="form-label">
+      {{ form.email.label }}
+      {{ form.email(placeholder='voce@email.com') }}
+      {% for error in form.email.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <label class="form-label">
+      {{ form.password.label }}
+      {{ form.password() }}
+      {% for error in form.password.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <button class="btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
+  </form>
+  <p class="helper-text auth-switch">Ainda não possui conta? <a href="{{ url_for('auth.register') }}"><i class="fa-solid fa-user-plus"></i> Criar conta</a></p>
+{% endblock %}

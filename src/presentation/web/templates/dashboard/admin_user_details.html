@@ -1,0 +1,125 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Detalhes do usuário - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split">
+    <div>
+      <h1>Detalhes do usuário</h1>
+      <p>{{ user.name }} - {{ user.email }}</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.users') }}"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+      <a class="btn-primary inline-btn" href="{{ url_for('admin.edit_user', user_id=user.id) }}"><i class="fa-solid fa-pen-to-square"></i> Editar usuário</a>
+    </div>
+  </header>
+
+  <section class="cards-grid">
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Resgates de pontos</h3>
+        <i class="fa-solid fa-ticket"></i>
+      </div>
+      <strong>{{ summary.redemptions_count }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Descartes realizados</h3>
+        <i class="fa-solid fa-recycle"></i>
+      </div>
+      <strong>{{ summary.disposals_count }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontos ganhos</h3>
+        <i class="fa-solid fa-coins"></i>
+      </div>
+      <strong>{{ summary.points_earned }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontos gastos</h3>
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+      </div>
+      <strong>{{ summary.points_spent }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontos disponíveis</h3>
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+      <strong>{{ summary.available_points }}</strong>
+    </article>
+  </section>
+
+  <form method="get" class="search-toolbar full-width">
+    <input
+      type="search"
+      name="q"
+      value="{{ q }}"
+      placeholder="Buscar ponto de descarte por nome ou endereço"
+    />
+    <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar ponto</button>
+    {% if q %}
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.user_details', user_id=user.id) }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+    {% endif %}
+  </form>
+
+  <section class="directory-page full-width">
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Descartes por item</h3>
+          <span>Contagem consolidada com base nos itens cadastrados no sistema</span>
+        </div>
+      </div>
+
+      <ul class="directory-list">
+      {% for item in item_details %}
+        <li class="directory-card">
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+            <strong>{{ item.name }}</strong>
+            <span class="status-pill status-pill--active">{{ item.disposals_count }} descarte{{ 's' if item.disposals_count != 1 else '' }}</span>
+            </div>
+            <div class="directory-card__meta">
+              <span class="directory-card__text">{{ item.points }} ponto{{ 's' if item.points != 1 else '' }} por descarte</span>
+              <span><i class="fa-solid fa-recycle"></i> Total acumulado: {{ item.total_points }} ponto{{ 's' if item.total_points != 1 else '' }}</span>
+            </div>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Nenhum item cadastrado.</li>
+      {% endfor %}
+      </ul>
+    </section>
+  </section>
+
+  <section class="directory-page full-width">
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Pontos de descarte usados</h3>
+          <span>Filtrado por nome ou endereço do ponto de descarte</span>
+        </div>
+      </div>
+
+      <ul class="directory-list">
+      {% for point in point_details %}
+        <li class="directory-card">
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+            <strong>{{ point.name }}</strong>
+            <span class="status-pill status-pill--active">{{ point.disposals_count }} uso{{ 's' if point.disposals_count != 1 else '' }}</span>
+            </div>
+            <div class="directory-card__meta">
+              <span class="directory-card__text">{{ point.address }}</span>
+              <span><i class="fa-solid fa-recycle"></i> {{ point.points_earned }} ponto{{ 's' if point.points_earned != 1 else '' }} gerado{{ 's' if point.points_earned != 1 else '' }}</span>
+            </div>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Nenhum ponto de descarte encontrado para este usuário.</li>
+      {% endfor %}
+      </ul>
+    </section>
+  </section>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Ecotech Dashboard{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/ecotech-icon.svg') }}" />
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/ecotech-icon.svg') }}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body class="dashboard-page">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="app-sidebar">
+        <div class="sidebar-brand">
+          <img
+            class="sidebar-logo"
+            src="{{ url_for('static', filename='img/ecotech-logo-light.svg') }}"
+            alt="Ecotech"
+          />
+        </div>
+        <nav>
+          {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="{{ url_for('admin.items') }}"><i class="fa-solid fa-box-archive"></i> Itens</a>
+            <a href="{{ url_for('admin.collection_points') }}"><i class="fa-solid fa-map-location-dot"></i> Pontos de descarte</a>
+            <a href="{{ url_for('admin.companies') }}"><i class="fa-solid fa-building"></i> Empresas</a>
+            <a href="{{ url_for('admin.rewards') }}"><i class="fa-solid fa-gift"></i> Recompensas</a>
+            <a href="{{ url_for('admin.redemptions') }}"><i class="fa-solid fa-ticket"></i> Entregas</a>
+            <a href="{{ url_for('admin.users') }}"><i class="fa-solid fa-users"></i> Usuários</a>
+          {% elif current_user.role == 'company' %}
+            <a href="{{ url_for('company.dashboard') }}"><i class="fa-solid fa-store"></i> Painel da empresa</a>
+          {% else %}
+            <a href="{{ url_for('user.dashboard') }}"><i class="fa-solid fa-chart-column"></i> Dashboard</a>
+            <a href="{{ url_for('user.new_disposal') }}"><i class="fa-solid fa-recycle"></i> Registrar descarte</a>
+            <a href="{{ url_for('user.rewards') }}"><i class="fa-solid fa-gift"></i> Trocar pontos</a>
+            <a href="{{ url_for('user.profile') }}"><i class="fa-solid fa-id-card"></i> Meus dados</a>
+          {% endif %}
+          <button type="button" id="logout-trigger" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+        </nav>
+      </aside>
+      <main class="dashboard-content">
+        <div class="mobile-topbar">
+          <button class="hamburger-btn" id="sidebar-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+            <i class="fa-solid fa-bars" id="sidebar-toggle-icon"></i>
+          </button>
+          <span class="mobile-topbar-title">Ecotech</span>
+        </div>
+        {% include 'shared/_flashes.html' %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <div class="modal-overlay" id="logout-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+        <h3 id="logout-modal-title">Confirmar saída</h3>
+        <p>Deseja realmente sair da plataforma?</p>
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="logout-cancel">Cancelar</button>
+          <a class="btn-danger inline-btn" href="{{ url_for('auth.logout') }}">Sair</a>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/sidebar-toggle.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/logout-confirmation.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Cadastrar Empresa - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Cadastrar empresa</h1>
+    <p>Adicione a empresa parceira que oferece produtos e cupons de troca.</p>
+  </header>
+
+  <form method="post" class="card-form max-form-width">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }}{{ form.name() }}</label>
+    <label>{{ form.description.label }}{{ form.description() }}</label>
+    <label>{{ form.website.label }}{{ form.website() }}</label>
+    <label>{{ form.contact.label }}{{ form.contact() }}</label>
+    <label class="checkline">{{ form.is_active() }} {{ form.is_active.label.text }}</label>
+    <div class="actions-row">
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-building"></i> Salvar empresa</button>
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.companies') }}"><i class="fa-solid fa-arrow-left"></i> Voltar para lista</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Trocar Pontos - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split">
+    <div>
+      <h1>Troca de pontos</h1>
+      <p>Escolha um produto ou cupom e use seus pontos acumulados.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ available_points }}</strong>
+        <span>pontos disponíveis</span>
+      </div>
+      <div class="header-chip">
+        <strong>{{ total_points }}</strong>
+        <span>pontos totais</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="directory-page">
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Recompensas disponíveis</h3>
+          <span>Produtos e cupons para troca</span>
+        </div>
+        <span class="users-panel__count">{{ rewards|length }} opções</span>
+      </div>
+
+      <ul class="directory-list">
+      {% for reward in rewards %}
+        <li class="directory-card">
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+              <strong>{{ reward.name }}</strong>
+              <span class="status-pill status-pill--active">{{ reward.points_cost }} pts</span>
+            </div>
+            <div class="directory-card__meta">
+              <span class="directory-card__text">{{ reward.description or 'Sem descrição cadastrada.' }}</span>
+              <span><i class="fa-solid fa-building"></i> {{ reward.company.name }}</span>
+              <span><i class="fa-solid fa-tag"></i> {{ 'Produto' if reward.reward_type == 'product' else 'Cupom de desconto' }}</span>
+              {% if reward.reward_type == 'coupon' and reward.coupon_code %}
+                <span><i class="fa-solid fa-ticket"></i> Cupom: {{ reward.coupon_code }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="directory-card__actions">
+            <form method="post" action="{{ url_for('user.redeem_reward', reward_id=reward.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn-primary" type="submit" {% if available_points < reward.points_cost %}disabled{% endif %}>
+                <i class="fa-solid fa-gift"></i> {{ 'Trocar' if available_points >= reward.points_cost else 'Pontos insuficientes' }}
+              </button>
+            </form>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Nenhuma recompensa disponível no momento.</li>
+      {% endfor %}
+      </ul>
+    </section>
+  </section>
+
+  <section class="directory-page full-width">
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Minhas trocas</h3>
+          <span>Histórico de resgates e cupons</span>
+        </div>
+        <span class="users-panel__count">{{ redemptions|length }} registros</span>
+      </div>
+
+      <ul class="directory-list">
+      {% for redemption in redemptions %}
+        <li class="directory-card">
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+              <strong>{{ redemption.reward.name }}</strong>
+              <span class="status-pill status-pill--active">{{ redemption.points_spent }} pts</span>
+            </div>
+            <div class="directory-card__meta">
+              <span class="directory-card__text">
+                {{ redemption.reward.company.name }} -
+                {{ 'Solicitado' if redemption.status == 'requested' else ('Entregue' if redemption.status == 'delivered' else redemption.status|capitalize) }}
+              </span>
+              {% if redemption.redemption_code %}
+                <span><i class="fa-solid fa-ticket"></i> Código: {{ redemption.redemption_code }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Você ainda não realizou nenhuma troca.</li>
+      {% endfor %}
+      </ul>
+    </section>
+  </section>
+{% endblock %}

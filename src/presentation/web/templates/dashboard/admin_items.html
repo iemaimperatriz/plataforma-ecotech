@@ -1,0 +1,82 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Gestão de Itens - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split directory-hero">
+    <div>
+      <h1>Gestão de itens</h1>
+      <p>Defina os itens descartáveis e sua pontuação.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ pagination.total if pagination else items|length }}</strong>
+        <span>itens exibidos</span>
+      </div>
+      <a class="btn-primary inline-btn" href="{{ url_for('admin.create_item') }}"><i class="fa-solid fa-plus"></i> Cadastrar item</a>
+    </div>
+  </header>
+
+  <section class="directory-page">
+    <form method="get" class="directory-toolbar">
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar item por nome" />
+      <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+      {% if q %}
+        <a class="btn-secondary inline-btn" href="{{ url_for('admin.items') }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+      {% endif %}
+    </form>
+
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Itens cadastrados</h3>
+          <span>Defina a pontuação dos descartes por item</span>
+        </div>
+      </div>
+
+      <ul class="directory-list">
+      {% for item in items %}
+        <li class="directory-card directory-card--item">
+          {% set item_image = item.image_path if item.image_path else 'img/item-placeholder.svg' %}
+          <div class="item-card-media">
+            <img class="item-card-thumb" src="{{ url_for('static', filename=item_image) }}" alt="Imagem do item {{ item.name }}" />
+          </div>
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+              <strong>{{ item.name }}</strong>
+              <span class="status-pill {{ 'status-pill--active' if item.is_active else 'status-pill--inactive' }}">{{ 'Ativo' if item.is_active else 'Inativo' }}</span>
+            </div>
+            <div class="directory-card__meta">
+              <span><i class="fa-solid fa-coins"></i> {{ item.points }} pts por descarte</span>
+              <span><i class="fa-solid fa-leaf"></i> {{ '%.2f'|format(item.environmental_impact) }} kg CO2 evitado por descarte</span>
+            </div>
+          </div>
+          <div class="directory-card__actions">
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.edit_item', item_id=item.id) }}"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
+            <form method="post" action="{{ url_for('admin.toggle_item', item_id=item.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn-secondary" type="submit"><i class="fa-solid fa-power-off"></i> {{ 'Desativar' if item.is_active else 'Ativar' }}</button>
+            </form>
+            <form method="post" action="{{ url_for('admin.delete_item', item_id=item.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn-danger" type="submit"><i class="fa-solid fa-trash"></i> Excluir</button>
+            </form>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Nenhum item cadastrado.</li>
+      {% endfor %}
+      </ul>
+
+      {% if pagination and pagination.pages > 1 %}
+        <div class="pagination-row">
+          {% if pagination.has_prev %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.items', page=pagination.prev_num, q=q) }}"><i class="fa-solid fa-chevron-left"></i> Anterior</a>
+          {% endif %}
+          <span>Página {{ pagination.page }} de {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.items', page=pagination.next_num, q=q) }}">Próxima <i class="fa-solid fa-chevron-right"></i></a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

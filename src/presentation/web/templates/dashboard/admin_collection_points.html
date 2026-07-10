@@ -1,0 +1,98 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Pontos de Descarte - Ecotech{% endblock %}
+{% block head_extra %}
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+{% endblock %}
+{% block content %}
+  <header class="content-header content-header--split directory-hero">
+    <div>
+      <h1>Pontos de descarte</h1>
+      <p>Cadastre, acompanhe e mantenha as localizações no mapa.</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-chip">
+        <strong>{{ pagination.total if pagination else points|length }}</strong>
+        <span>pontos exibidos</span>
+      </div>
+      <a class="btn-primary inline-btn" href="{{ url_for('admin.create_collection_point') }}"><i class="fa-solid fa-location-dot"></i> Cadastrar ponto</a>
+    </div>
+  </header>
+
+  <section class="directory-page">
+    <form method="get" class="directory-toolbar">
+      <input
+        type="search"
+        name="q"
+        value="{{ q }}"
+        placeholder="Buscar ponto por nome ou endereço"
+      />
+      <button class="btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+      {% if q %}
+        <a class="btn-secondary inline-btn" href="{{ url_for('admin.collection_points') }}"><i class="fa-solid fa-eraser"></i> Limpar</a>
+      {% endif %}
+    </form>
+
+    <section class="directory-panel">
+      <div class="directory-panel__head">
+        <div>
+          <h3>Pontos cadastrados</h3>
+          <span>Gerencie os pontos ativos e inativos</span>
+        </div>
+        <span class="users-panel__count">{{ pagination.total if pagination else points|length }} registros</span>
+      </div>
+
+      <ul class="directory-list">
+      {% for point in points %}
+        <li class="directory-card">
+          <div class="directory-card__main">
+            <div class="directory-card__title-row">
+              <strong>{{ point.name }}</strong>
+              <span class="status-pill {{ 'status-pill--active' if point.is_active else 'status-pill--inactive' }}">
+                {{ 'Ativo' if point.is_active else 'Inativo' }}
+              </span>
+            </div>
+
+            <div class="directory-card__meta">
+              <span class="directory-card__text">{{ point.address }}</span>
+              <span><i class="fa-solid fa-location-crosshairs"></i> {{ point.latitude }}, {{ point.longitude }}</span>
+            </div>
+          </div>
+
+          <div class="directory-card__actions">
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.edit_collection_point', point_id=point.id) }}"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
+            <form method="post" action="{{ url_for('admin.toggle_collection_point', point_id=point.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn-secondary" type="submit"><i class="fa-solid fa-power-off"></i> {{ 'Desativar' if point.is_active else 'Ativar' }}</button>
+            </form>
+            <form method="post" action="{{ url_for('admin.delete_collection_point', point_id=point.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn-danger" type="submit"><i class="fa-solid fa-trash"></i> Excluir</button>
+            </form>
+          </div>
+        </li>
+      {% else %}
+        <li class="empty-state-row">Nenhum ponto cadastrado.</li>
+      {% endfor %}
+      </ul>
+
+      {% if pagination and pagination.pages > 1 %}
+        <div class="pagination-row">
+          {% if pagination.has_prev %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.collection_points', page=pagination.prev_num, q=q) }}"><i class="fa-solid fa-chevron-left"></i> Anterior</a>
+          {% endif %}
+          <span>Página {{ pagination.page }} de {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+            <a class="btn-secondary inline-btn" href="{{ url_for('admin.collection_points', page=pagination.next_num, q=q) }}">Próxima <i class="fa-solid fa-chevron-right"></i></a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}
+{% block scripts %}
+{% endblock %}

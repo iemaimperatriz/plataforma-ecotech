@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-WTF
+email-validator
+python-dotenv
+psycopg2-binary
+gunicorn

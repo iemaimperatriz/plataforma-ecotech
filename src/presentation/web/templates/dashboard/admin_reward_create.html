@@ -1,0 +1,23 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Cadastrar Recompensa - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Cadastrar recompensa</h1>
+    <p>Adicione produtos ou cupons de desconto para troca de pontos.</p>
+  </header>
+
+  <form method="post" class="card-form max-form-width">
+    {{ form.hidden_tag() }}
+    <label>{{ form.company_id.label }}{{ form.company_id() }}</label>
+    <label>{{ form.name.label }}{{ form.name() }}</label>
+    <label>{{ form.description.label }}{{ form.description() }}</label>
+    <label>{{ form.reward_type.label }}{{ form.reward_type() }}</label>
+    <label>{{ form.points_cost.label }}{{ form.points_cost() }}</label>
+    <label>{{ form.coupon_code.label }}{{ form.coupon_code() }}</label>
+    <label class="checkline">{{ form.is_active() }} {{ form.is_active.label.text }}</label>
+    <div class="actions-row">
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-gift"></i> Salvar recompensa</button>
+      <a class="btn-secondary inline-btn" href="{{ url_for('admin.rewards') }}"><i class="fa-solid fa-arrow-left"></i> Voltar para lista</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Registrar Descarte - Ecotech{% endblock %}
+{% block head_extra %}
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <h1>Registrar descarte</h1>
+    <p>Veja todos os pontos de descarte no mapa e selecione um para registrar seu descarte.</p>
+  </header>
+
+  <div class="split-grid">
+    <form method="post" class="card-form">
+      {{ form.hidden_tag() }}
+      <label>
+        {{ form.item_id.label }}
+        {{ form.item_id() }}
+      </label>
+      <label>
+        {{ form.collection_point_id.label }}
+        {{ form.collection_point_id() }}
+      </label>
+      <label>
+        {{ form.quantity.label }}
+        {{ form.quantity() }}
+      </label>
+      <label>
+        {{ form.fallback_location.label }}
+        {{ form.fallback_location(placeholder='Ex.: Centro, CEP 00000-000') }}
+      </label>
+      {{ form.user_latitude(id='user-latitude') }}
+      {{ form.user_longitude(id='user-longitude') }}
+      <button type="button" id="location-btn" class="btn-secondary"><i class="fa-solid fa-location-crosshairs"></i> Usar minha localização</button>
+      <button class="btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Registrar descarte</button>
+    </form>
+
+    <section class="map-card">
+      <div id="disposal-map" class="map"></div>
+      <p id="location-feedback" class="helper-text"></p>
+    </section>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    window.collectionPointsData = {{ collection_points_data|tojson }};
+  </script>
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="{{ url_for('static', filename='js/disposal-map.js') }}"></script>
+{% endblock %}

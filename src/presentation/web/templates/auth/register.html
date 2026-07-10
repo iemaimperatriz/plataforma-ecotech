@@ -1,0 +1,39 @@
+{% extends 'auth/base_auth.html' %}
+{% block title %}Cadastro - Ecotech{% endblock %}
+{% block auth_content %}
+  <h2 class="auth-form-title">Criar conta</h2>
+  <p class="auth-form-subtitle">Cadastre-se para começar a acumular pontos com descarte consciente.</p>
+  <form method="post" class="form-stack">
+    {{ form.hidden_tag() }}
+    <label class="form-label">
+      {{ form.name.label }}
+      {{ form.name(placeholder='Seu nome') }}
+      {% for error in form.name.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <label class="form-label">
+      {{ form.email.label }}
+      {{ form.email(placeholder='voce@email.com') }}
+      {% for error in form.email.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <label class="form-label">
+      {{ form.password.label }}
+      {{ form.password() }}
+      {% for error in form.password.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <label class="form-label">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password() }}
+      {% for error in form.confirm_password.errors %}
+        <small class="field-error">{{ error }}</small>
+      {% endfor %}
+    </label>
+    <button class="btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> Criar conta</button>
+  </form>
+  <p class="helper-text auth-switch">Já possui conta? <a href="{{ url_for('auth.login') }}"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a></p>
+{% endblock %}

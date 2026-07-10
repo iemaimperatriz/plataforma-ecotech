@@ -1,0 +1,74 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Painel Admin - Ecotech{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <div class="admin-header-logo-wrap">
+      <img
+        class="admin-header-logo"
+        src="{{ url_for('static', filename='img/ecotech-logo.svg') }}"
+        alt="Ecotech"
+      />
+    </div>
+    <h1>Dashboard administrativo</h1>
+    <p>Visão geral operacional da plataforma.</p>
+  </header>
+
+  <section class="cards-grid">
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Usuários</h3>
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <strong>{{ stats['users'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Itens</h3>
+        <i class="fa-solid fa-box-archive"></i>
+      </div>
+      <strong>{{ stats['items'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Pontos de descarte</h3>
+        <i class="fa-solid fa-map-location-dot"></i>
+      </div>
+      <strong>{{ stats['points'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Empresas</h3>
+        <i class="fa-solid fa-building"></i>
+      </div>
+      <strong>{{ stats['companies'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Recompensas</h3>
+        <i class="fa-solid fa-gift"></i>
+      </div>
+      <strong>{{ stats['rewards'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Trocas</h3>
+        <i class="fa-solid fa-ticket"></i>
+      </div>
+      <strong>{{ stats['redemptions'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Bônus entregues</h3>
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <strong>{{ stats['delivered_redemptions'] }}</strong>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head">
+        <h3>Descartes</h3>
+        <i class="fa-solid fa-recycle"></i>
+      </div>
+      <strong>{{ stats['disposals'] }}</strong>
+    </article>
+  </section>
+{% endblock %}
